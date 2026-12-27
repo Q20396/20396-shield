@@ -1,0 +1,6 @@
+name: "20396_shield"
+title: "20396 Shield Muse"
+description: "Defensive self-audit judgement layer for Muse: authorized-only security self-checks for a business's own websites and servers, external exposure plus internal server layer, graded findings and a plain-language report template. Use whenever the user asks to check their own site/server security, open ports, exposed databases, patching, MFA, backups, or hardening. Never for attacking or scanning third parties."
+category: "Work and knowledge"
+include_in_prompt: true
+version: "v0.1.0-beta1"
