@@ -5,6 +5,9 @@ Version: v0.1.0-beta1
 Dedicated to helping small businesses find and fix their own security holes before attackers do, through lawful, authorized self-auditing and technical exchange.
 致力于帮助中小企业在攻击者之前发现并修补自身安全漏洞，通过合法授权的自查与技术交流提升防护水平。
 
+20396 Shield is a one-time self-audit tool, not resident software: it installs no background service, monitors nothing continuously, and leaves nothing running after the check.
+20396 Shield是一次性自查工具，不是常驻软件：不装后台服务、不持续监控、查完不留任何常驻进程。
+
 ## Hard rules / 硬规则
 
 1. Authorized assets only. Before any check, confirm ownership or written authorization, scope (domains, IPs, servers), window, and contact. No confirmation, no scan.
@@ -52,7 +55,10 @@ Dedicated to helping small businesses find and fix their own security holes befo
 
 Before installing any skill or running external commands: isolate, scan for dangerous patterns (data exfiltration, reading keys, decode-and-execute, destructive deletes, hidden instructions), report, wait for owner approval. High risk: stop.
 
-## 高危供应链清单（2026-12-29更新）
+## 高危供应链清单（2026-12-31更新）
 - LeaderboardCoup：约10000恶意技能，surge.sh/-kit/trycloudflare隧道，装前查来源，排行榜不等于安全。
 - adalflow 1.1.5-1.1.13、14钱包PyPI、pymilvus3.0.6、假Bitget钱包包：命中即隔离、轮换密钥。
+- 假MCP钱包窃取（2026-12-29/30）：npm/PyPI的mcp-*-kit冒充官方MCP服务器，启动/导入即下载跨平台wallet stealer；PyPI的metamask-mcp/rabby-mcp/okx-mcp/phantom-mcp及npm的@ironwallet/mcp-server同类，偷钱包/SSH/AWS/.env并劫持剪贴板地址。只用官方@modelcontextprotocol/server-*或mcp-server-*，查MCP配置与lockfile，命中按全机失陷轮换；注意国内镜像（npmmirror/腾讯云PyPI）下架后仍可能缓存恶意文件。
+- PyPI窃密波（2026-12-30披露）：recursiveai/tenpureto等99.0.0偷环境变量与GCP令牌，ishanx-helper、userhunt/reelpull、fastfetch/neofetch偷.env/数据库/浏览器与钱包，ASHC-v3/ASHReports带Windows DLL破坏Office/ZIP并截屏；PyGhost共52个PyPI包偷Telegram bot密钥。安装/import即触发，命中卸载清缓存、干净设备轮换。
+- pixel-shell-assets-c5ee22（npm，2026-12-29）：浏览器钱包drainer，查依赖与CDN资源清单，命中立即移除/阻断。
 - 安全扫描grep退出码：0命中评估/1未命中不等于安全/2失败阻塞。
