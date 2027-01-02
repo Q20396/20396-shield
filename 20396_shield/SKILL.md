@@ -65,3 +65,4 @@ Before installing any skill or running external commands: isolate, scan for dang
 - LeaderboardCoup新波（2027-01-01）：799技能/102仓先干净、约7小时后13分钟内全投毒，假「只读检查」脚本在Windows/WSL下运行blegatt.exe后自覆盖成干净副本；安装量与Pass徽章可造假，已批准技能须按当前commit重查。
 - 假钱包MCP扩波（2026-12-30/31四波共15包，新增coinbase-mcp/trustwallet-mcp/evm-mcp等）：后三波延迟2天才窃钱包/SSH/云凭证/.env，经ntfy.sh外传并剪贴板换址；短测干净不算数。
 - cryptonia/kryptonia（2027-01-01，MAL-2027-6/7/8）：import即跑内置Go exe经Telegram偷凭证；voidx-helper安装即偷env/token。命中按全机失陷，干净设备转币并轮换。
+- 必需安全检查未执行/失败判 INCOMPLETE 并上报，严禁静默当通过；审批不等于隔离。本地服务/MCP默认关、仅回环、强制令牌，细则见 references/mcp-baseline.md（2027-01-02 双审）。
